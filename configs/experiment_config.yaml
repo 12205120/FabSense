@@ -1,0 +1,90 @@
+# FabSense experiment & reproducibility configuration
+# This file configures defaults ONLY. No model training is triggered locally.
+
+version: "1.0.0"
+
+project:
+  name: "FabSense"
+  python_target: "3.11"
+  execution_mode: "local_foundation" # local_foundation | colab_eda | colab_training
+
+reproducibility:
+  seed: 42
+  secondary_seeds: [42, 123, 2025]
+  set_python_hash_seed: true
+  deterministic_algorithms: true
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  record_git_commit: true
+  record_package_versions: true
+
+logging:
+  level: "INFO"
+  logs_dir: "logs"
+  log_filename: "fabsense.log"
+  max_bytes: 5242880 # 5 MiB
+  backup_count: 3
+  console_output: true
+  file_output: true
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%dT%H:%M:%S"
+
+paths:
+  artifacts_dir: "reports/data_quality"
+  figures_dir: "reports/figures"
+  run_manifests_dir: "logs/run_manifests"
+
+runtime_profiles:
+  local:
+    description: "Local CPU/development machine for utilities, validation, tests, and docs."
+    allow_training: false
+    device_preference: "cpu"
+  colab:
+    description: "User-managed Google Colab environment for EDA, GPU selection, and model training."
+    allow_training: true
+    device_preference: "auto" # Determined inside Colab notebook by user
+    drive_root_placeholder: "/content/drive/MyDrive/FabSense"
+
+# Planned experiment configurations (placeholders — no training executed here)
+experiments:
+  wm811k_baseline:
+    dataset: "wm811k"
+    task: "multiclass_defect_pattern_classification"
+    split_strategy: "group_stratified_by_lot"
+    split_ratios:
+      train: 0.70
+      validation: 0.15
+      test: 0.15
+    primary_metric: "macro_f1"
+    secondary_metrics:
+      - "weighted_f1"
+      - "balanced_accuracy"
+      - "per_class_recall"
+      - "confusion_matrix"
+    status: "PLANNED_COLAB"
+
+  secom_baseline:
+    dataset: "secom"
+    task: "binary_pass_fail_yield_classification"
+    split_strategy: "stratified_or_chronological_cv"
+    cv_folds: 5
+    primary_metric: "pr_auc"
+    secondary_metrics:
+      - "roc_auc"
+      - "macro_f1"
+      - "balanced_accuracy"
+      - "matthews_corrcoef"
+    leakage_guardrails:
+      fit_imputer_inside_fold: true
+      fit_scaler_inside_fold: true
+      fit_resampler_inside_fold: true
+    status: "PLANNED_COLAB"
+
+  eto_concentration:
+    dataset: "eto"
+    task: "supply_chain_structural_concentration_analysis"
+    methods:
+      - "provider_count_per_input"
+      - "country_concentration_hhi"
+      - "stage_dependency_graph_centrality"
+    status: "PLANNED_COLAB"

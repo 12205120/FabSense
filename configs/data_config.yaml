@@ -1,0 +1,117 @@
+# FabSense dataset configuration
+# All paths are relative to the project root and resolved using pathlib.
+# Raw datasets are NOT downloaded automatically and must be placed manually
+# in local storage (ignored by Git) or in Google Drive for Colab execution.
+
+version: "1.0.0"
+
+directories:
+  data_root: "data"
+  raw_root: "data/raw"
+  interim_root: "data/interim"
+  processed_root: "data/processed"
+  reports_data_quality: "reports/data_quality"
+  reports_figures: "reports/figures"
+  dataset_registry: "research/dataset_registry.csv"
+
+datasets:
+  wm811k:
+    display_name: "WM-811K Wafer Map Dataset (LSWMD)"
+    domain: "wafer_defect_inspection"
+    modality: "2d_spatial_grid_and_metadata"
+    raw_dir: "data/raw/wm811k"
+    interim_dir: "data/interim/wm811k"
+    processed_dir: "data/processed/wm811k"
+    expected_files:
+      - "LSWMD.pkl"
+    optional_files: []
+    official_source_url: "http://mirlab.org/dataset/public/"
+    doi: "10.1109/TSM.2014.2364237"
+    license: "Academic research use with citation (MIR Lab); confirm terms on source page before redistribution"
+    citation: "Wu, M.-J., Jang, J.-S. R., & Chen, J.-L. (2015). Wafer Map Failure Pattern Recognition and Similarity Ranking for Large-Scale Data Sets. IEEE Transactions on Semiconductor Manufacturing, 28(1), 1-12."
+    # Source-reported values from Wu et al. (2015) / MIR Lab documentation (NOT yet locally verified)
+    published_reference:
+      total_wafer_maps: 811457
+      labeled_wafer_maps: 172950
+      lot_count: 46393
+      classes:
+        - "Center"
+        - "Donut"
+        - "Edge-Loc"
+        - "Edge-Ring"
+        - "Loc"
+        - "Near-full"
+        - "Random"
+        - "Scratch"
+        - "none"
+    local_verification_status: "PENDING_UPLOAD"
+    validation:
+      require_non_empty: true
+      group_key_candidate: "lotName"
+      label_column_candidate: "failureType"
+      wafer_map_column_candidate: "waferMap"
+      notes: "Use lot-level grouping during future train/validation/test splits to prevent wafer-to-wafer leakage."
+
+  secom:
+    display_name: "UCI SECOM Semiconductor Manufacturing Dataset"
+    domain: "process_sensor_yield_prediction"
+    modality: "tabular_time_indexed_sensors"
+    raw_dir: "data/raw/secom"
+    interim_dir: "data/interim/secom"
+    processed_dir: "data/processed/secom"
+    expected_files:
+      - "secom.data"
+      - "secom_labels.data"
+    optional_files:
+      - "secom.names"
+    official_source_url: "https://archive.ics.uci.edu/dataset/179/secom"
+    doi: "10.24432/C54305"
+    license: "CC BY 4.0"
+    citation: "McCann, M., & Johnston, A. (2008). SECOM [Dataset]. UCI Machine Learning Repository."
+    # Source-reported values from UCI ML Repository ID 179 (NOT yet locally verified)
+    published_reference:
+      instances: 1567
+      sensor_features: 590
+      pass_count: 1463
+      fail_count: 104
+      label_encoding:
+        pass: -1
+        fail: 1
+    local_verification_status: "PENDING_UPLOAD"
+    validation:
+      require_non_empty: true
+      allowed_labels: [-1, 1]
+      missing_value_audit_required: true
+      notes: "High missingness and ~14:1 class imbalance reported by source; evaluate with PR-AUC, macro-F1, balanced accuracy, and MCC."
+
+  eto:
+    display_name: "ETO Chip Explorer Semiconductor Supply Chain Dataset"
+    domain: "global_semiconductor_supply_chain"
+    modality: "relational_csv_tables"
+    raw_dir: "data/raw/eto"
+    interim_dir: "data/interim/eto"
+    processed_dir: "data/processed/eto"
+    expected_files:
+      - "stages.csv"
+      - "inputs.csv"
+      - "providers.csv"
+      - "provision.csv"
+      - "sequence.csv"
+    optional_files: []
+    official_source_url: "https://eto.tech/dataset-docs/chipexplorer/index.html"
+    official_repo_url: "https://github.com/georgetown-cset/eto-chip-explorer"
+    doi: null
+    license: "CC BY-NC 4.0"
+    citation: "Center for Security and Emerging Technology (CSET), Emerging Technology Observatory. Chip Explorer Supply Chain Dataset."
+    published_reference:
+      tables:
+        - "stages.csv"
+        - "inputs.csv"
+        - "providers.csv"
+        - "provision.csv"
+        - "sequence.csv"
+    local_verification_status: "PENDING_UPLOAD"
+    validation:
+      require_non_empty: true
+      relational_check_required: true
+      notes: "Verify exact column names and schema version after downloading from the official GitHub repo; respect CC BY-NC 4.0 non-commercial terms."
