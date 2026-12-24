@@ -44,11 +44,11 @@ FabSense/
 │   ├── architecture.md          # System architecture & data flow
 │   └── setup.md                 # Local Python 3.11 & Colab handoff guide
 ├── logs/                        # Runtime logs (ignored by Git)
-├── notebooks/                   # Google Colab starter notebook templates
+├── notebooks/                   # Google Colab setup & data-audit notebooks
 │   ├── 00_colab_setup_check.ipynb
-│   ├── 01_wm811k_eda_template.ipynb
-│   ├── 02_secom_eda_template.ipynb
-│   └── 03_eto_supply_chain_eda_template.ipynb
+│   ├── 01_secom_data_audit.ipynb
+│   ├── 02_wm811k_data_audit.ipynb
+│   └── 03_eto_data_audit.ipynb
 ├── reports/
 │   ├── data_quality/            # Validation reports (ignored by Git)
 │   └── figures/                 # Generated plots (ignored by Git)

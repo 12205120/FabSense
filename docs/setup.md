@@ -93,6 +93,6 @@ You personally handle all Google Colab operations:
 4. **Upload and open `notebooks/00_colab_setup_check.ipynb`** in Google Colab.
 5. **Select your runtime/GPU** in Colab (`Runtime → Change runtime type`).
 6. Run `00_colab_setup_check.ipynb` first to verify Python version, GPU, Drive mount, configs, and raw dataset presence.
-7. Proceed to the EDA starter templates (`01_wm811k_eda_template.ipynb`, `02_secom_eda_template.ipynb`, `03_eto_supply_chain_eda_template.ipynb`).
+7. Proceed to the data audit notebooks in order (`01_secom_data_audit.ipynb`, `02_wm811k_data_audit.ipynb`, `03_eto_data_audit.ipynb`).
 
 > **Note on PyTorch/CUDA in Colab:** Do not force arbitrary CUDA wheel URLs in `requirements.txt`. Colab ships pre-installed PyTorch matched to its GPU driver.
